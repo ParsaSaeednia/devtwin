@@ -1,5 +1,5 @@
 :root {
-	font-family: var(--font-montserrat), Arial, sans-serif;
+	font-family: "Montserrat", sans-serif;
 	color: #212121;
 	--paper-bg: #f6f1e6;
 	--text-primary: #212121;
@@ -58,13 +58,7 @@ body {
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
-
-	::view-transition-group(*),
-	::view-transition-old(*),
-	::view-transition-new(*) {
-		animation: none !important;
-	}
-
+	
 	html {
 		scroll-behavior: auto;
 	}
@@ -121,52 +115,4 @@ p {
 /* Smooth bold transition helper */
 b, strong {
 	font-weight: 700;
-}
-
-.visually-hidden {
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	clip: rect(1px, 1px, 1px, 1px);
-	white-space: nowrap;
-}
-
-::view-transition-group(root),
-::view-transition-group(site-nav) {
-	animation: none;
-}
-
-::view-transition-old(root),
-::view-transition-old(site-nav) {
-	animation: none;
-	opacity: 0;
-	mix-blend-mode: normal;
-}
-
-::view-transition-new(root),
-::view-transition-new(site-nav) {
-	animation: none;
-	mix-blend-mode: normal;
-}
-
-::view-transition-old(page) {
-	animation: page-leave 0.22s cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-::view-transition-new(page) {
-	animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-
-@keyframes page-enter {
-	from {
-		opacity: 0;
-	}
-}
-
-@keyframes page-leave {
-	to {
-		opacity: 0;
-		transform: translateY(-12px);
-	}
 }
